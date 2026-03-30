@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DevOps Project</title>
+</head>
+<body>
+    <h1>Thông tin Sinh viên</h1>
+    <div id="data">Đang lấy dữ liệu từ Backend...</div>
+
+    <script>
+        // Gọi API từ Backend (Port 5000)
+        fetch('http://localhost:5000/about')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('data').innerHTML = `
+                    <p><b>Họ tên:</b> ${data.fullname}</p>
+                    <p><b>MSSV:</b> ${data.studentId}</p>
+                    <p><b>Lớp:</b> ${data.class}</p>
+                `;
+            })
+            .catch(err => document.getElementById('data').innerHTML = "Lỗi: Không kết nối được Backend!");
+    </script>
+</body>
+</html>
